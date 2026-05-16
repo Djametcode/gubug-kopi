@@ -447,11 +447,184 @@ footer{
 @media(max-width:780px){.footer-grid{grid-template-columns:1fr 1fr}}
 
 /* ---------- reveal animation ---------- */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.25,.46,.45,.94),transform .8s cubic-bezier(.25,.46,.45,.94)}
 .reveal.in{opacity:1;transform:translateY(0)}
+
+/* ---------- scroll progress bar ---------- */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;z-index:200;
+  background:linear-gradient(90deg,var(--butterscotch),var(--butterscotch-deep));
+  transition:width .15s ease-out;
+  box-shadow:0 0 12px rgba(212,154,79,0.5);
+}
+
+/* ---------- custom cursor (desktop) ---------- */
+@media(hover:hover) and (pointer:fine){
+  *{cursor:none}
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;mix-blend-mode:multiply;will-change:transform}
+  .cursor-dot{width:8px;height:8px;background:var(--espresso);transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s}
+  .cursor-ring{width:36px;height:36px;border:1.5px solid var(--butterscotch-deep);transform:translate(-50%,-50%);transition:width .35s cubic-bezier(.34,1.56,.64,1),height .35s cubic-bezier(.34,1.56,.64,1),border-color .25s,background .25s}
+  .cursor-hover .cursor-dot{width:0;height:0}
+  .cursor-hover .cursor-ring{width:60px;height:60px;background:rgba(212,154,79,0.18);border-color:var(--butterscotch)}
+}
+
+/* ---------- text reveal w/ word stagger ---------- */
+.split-word{display:inline-block;overflow:hidden;vertical-align:bottom}
+.split-word > span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.25,.46,.45,.94)}
+.reveal.in .split-word > span{transform:translateY(0)}
+.split-word:nth-child(1) > span{transition-delay:.05s}
+.split-word:nth-child(2) > span{transition-delay:.12s}
+.split-word:nth-child(3) > span{transition-delay:.19s}
+.split-word:nth-child(4) > span{transition-delay:.26s}
+.split-word:nth-child(5) > span{transition-delay:.33s}
+.split-word:nth-child(6) > span{transition-delay:.40s}
+
+/* ---------- magnetic buttons ---------- */
+.btn-primary,.btn-ghost,.nav-cta{position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.25,.46,.45,.94),box-shadow .3s}
+.btn-primary::before,.nav-cta::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(135deg,var(--butterscotch),var(--butterscotch-deep));
+  opacity:0;transition:opacity .35s;z-index:-1;
+}
+.btn-primary:hover::before,.nav-cta:hover::before{opacity:1}
+
+/* ---------- card tilt + glow ---------- */
+.menu-card{transform-style:preserve-3d;transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s}
+.menu-card::after{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;
+  background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%),rgba(212,154,79,0.18),transparent 40%);
+  opacity:0;transition:opacity .4s;pointer-events:none;
+}
+.menu-card:hover::after{opacity:1}
+.feature{transition:transform .4s cubic-bezier(.25,.46,.45,.94),background .35s,box-shadow .4s}
+.feature:hover{transform:translateY(-4px);background:rgba(255,252,245,0.85);box-shadow:0 18px 44px rgba(74,47,27,0.15)}
+.feature .ic{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.feature:hover .ic{transform:rotate(-8deg) scale(1.1)}
+
+/* ---------- cup steam ---------- */
+.steam{position:absolute;top:-30px;left:50%;transform:translateX(-50%);display:flex;gap:18px;pointer-events:none}
+.steam span{
+  display:block;width:6px;height:60px;border-radius:6px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.6),transparent);
+  filter:blur(6px);
+  animation:rise 3s ease-in infinite;
+}
+.steam span:nth-child(1){animation-delay:0s}
+.steam span:nth-child(2){animation-delay:.6s;height:80px}
+.steam span:nth-child(3){animation-delay:1.2s;height:50px}
+@keyframes rise{
+  0%{opacity:0;transform:translateY(20px) scale(0.8)}
+  20%{opacity:0.7}
+  100%{opacity:0;transform:translateY(-80px) scale(1.4)}
+}
+
+/* ---------- floating cup hover ---------- */
+.cup-card{transition:transform .8s cubic-bezier(.25,.46,.45,.94)}
+.hero-art:hover .cup-main{transform:rotate(-5deg) translateY(-8px)}
+.hero-art:hover .cup-glass-card{transform:rotate(6deg) translateZ(40px) translateY(-4px)}
+
+/* ---------- nav scroll behavior ---------- */
+nav{transition:transform .4s cubic-bezier(.25,.46,.45,.94),padding .3s,background .3s}
+nav.scrolled{padding:8px 24px;background:rgba(255,252,245,0.85)}
+nav.hidden{transform:translate(-50%,-120%)}
+
+/* ---------- link underline reveal ---------- */
+.nav-links a{position:relative}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1.5px;
+  background:var(--butterscotch-deep);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .35s cubic-bezier(.25,.46,.45,.94);
+}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ---------- counter animation ---------- */
+.stat-num{display:inline-block}
+
+/* ---------- atmosphere image hover ---------- */
+.atmosphere div{transition:transform .6s cubic-bezier(.25,.46,.45,.94),box-shadow .4s}
+.atmosphere div::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at center,transparent 50%,rgba(74,47,27,0.5));
+  opacity:0;transition:opacity .4s;
+  z-index:1;
+}
+.atmosphere div:hover{transform:scale(1.02);box-shadow:0 25px 60px rgba(74,47,27,0.25)}
+.atmosphere div:hover::before{opacity:1}
+
+/* ---------- signature cup ambient ---------- */
+.sig-cup-glass{animation:bob 6s ease-in-out infinite}
+@keyframes bob{
+  0%,100%{transform:rotate(-2deg) translateY(0)}
+  50%{transform:rotate(-1deg) translateY(-12px)}
+}
+.sig-drip{animation:dripPulse 4s ease-in-out infinite}
+@keyframes dripPulse{
+  0%,100%{transform:scale(1) translateY(0);opacity:1}
+  50%{transform:scale(1.05) translateY(2px);opacity:0.92}
+}
+
+/* ---------- ambient blob faster on hover ---------- */
+.hero:hover ~ .ambient .blob{animation-duration:14s}
+
+/* ---------- map pin enter ---------- */
+.map-pin .pin-tag{animation:floatTag 3s ease-in-out infinite}
+@keyframes floatTag{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ---------- preloader ---------- */
+.preloader{
+  position:fixed;inset:0;z-index:9998;
+  background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .8s,visibility .8s;
+}
+.preloader.gone{opacity:0;visibility:hidden}
+.preloader-inner{display:flex;flex-direction:column;align-items:center;gap:24px}
+.preloader-cup{
+  width:80px;height:80px;border-radius:16px;
+  background:linear-gradient(180deg,#F4D7A6,var(--butterscotch),var(--caramel));
+  position:relative;
+  box-shadow:0 12px 30px rgba(74,47,27,0.2);
+}
+.preloader-cup::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:14px;border-radius:16px 16px 0 0;
+  background:rgba(255,255,255,0.4);
+}
+.preloader-bar{
+  width:120px;height:2px;border-radius:2px;
+  background:rgba(74,47,27,0.1);overflow:hidden;
+}
+.preloader-bar span{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--butterscotch),var(--butterscotch-deep));
+  animation:loadbar 1.5s cubic-bezier(.25,.46,.45,.94) forwards;
+}
+@keyframes loadbar{0%{width:0}100%{width:100%}}
+.preloader-text{font-family:'Fraunces',serif;font-size:14px;color:var(--caramel);letter-spacing:0.2em;text-transform:uppercase}
+
+/* ---------- prefer reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
 </style>
 </head>
 <body>
+
+<!-- preloader -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-cup"></div>
+    <div class="preloader-bar"><span></span></div>
+    <div class="preloader-text">Brewing</div>
+  </div>
+</div>
+
+<!-- scroll progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- custom cursor -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
 
 <!-- ambient background -->
 <div class="ambient">
@@ -498,14 +671,17 @@ footer{
       <a href="#signature" class="btn-primary">Coba Butterscotch ↗</a>
       <a href="#menu" class="btn-ghost">Lihat Menu</a>
     </div>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Pilihan Seduhan</span></div>
-      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Biji Lokal</span></div>
+      <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-counter="12" data-suffix="+">0</span><span class="stat-label">Pilihan Seduhan</span></div>
+      <div class="stat"><span class="stat-num" data-counter="100" data-suffix="%">0</span><span class="stat-label">Biji Lokal</span></div>
       <div class="stat"><span class="stat-num">07–22</span><span class="stat-label">Buka Setiap Hari</span></div>
     </div>
   </div>
 
   <div class="hero-art reveal">
+    <div class="steam">
+      <span></span><span></span><span></span>
+    </div>
     <div class="cup-card cup-main">
       <div class="cup-foam"></div>
       <div class="cup-tag">
@@ -519,7 +695,7 @@ footer{
         <h3>Butterscotch<br>Latte</h3>
       </div>
       <div>
-        <div class="price">28k</div>
+        <div class="price" data-counter="28">28k</div>
         <div class="meta">Hot · Iced · 2 ukuran</div>
       </div>
     </div>
@@ -768,11 +944,195 @@ footer{
 </footer>
 
 <script>
-// reveal on scroll
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
-}, {threshold:0.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// =================================================================
+// preloader — fade out when content is ready
+// =================================================================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('gone');
+  }, 600);
+});
+
+// =================================================================
+// reveal on scroll w/ IntersectionObserver
+// =================================================================
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// =================================================================
+// scroll progress bar
+// =================================================================
+const progressBar = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = `${(scrolled / total) * 100}%`;
+}, { passive: true });
+
+// =================================================================
+// nav: shrink + hide on scroll down, reappear on up
+// =================================================================
+const nav = document.querySelector('nav');
+let lastScroll = 0;
+let scrollTicking = false;
+window.addEventListener('scroll', () => {
+  if (!scrollTicking) {
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 60);
+      if (y > 200 && y > lastScroll + 6) nav.classList.add('hidden');
+      else if (y < lastScroll - 6) nav.classList.remove('hidden');
+      lastScroll = y;
+      scrollTicking = false;
+    });
+    scrollTicking = true;
+  }
+}, { passive: true });
+
+// =================================================================
+// custom cursor (desktop only)
+// =================================================================
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+  });
+  
+  // smooth ring follow
+  function followRing() {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+    requestAnimationFrame(followRing);
+  }
+  followRing();
+  
+  // hover effect on interactive elements
+  const hoverables = 'a, button, .menu-card, .feature, .nav-cta, [role="button"]';
+  document.querySelectorAll(hoverables).forEach(el => {
+    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  });
+}
+
+// =================================================================
+// counter animation — count up from 0 when stat enters viewport
+// =================================================================
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = +el.dataset.counter;
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    function tick(t) {
+      const p = Math.min((t - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(target * eased);
+      el.textContent = val + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = (suffix === '%' || suffix === '+' ? target + suffix : target + suffix);
+    }
+    requestAnimationFrame(tick);
+    counterIO.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-counter]').forEach(el => {
+  if (el.classList.contains('price')) {
+    // skip hero card price display
+    return;
+  }
+  counterIO.observe(el);
+});
+
+// =================================================================
+// menu card spotlight — cursor-follow radial highlight
+// =================================================================
+document.querySelectorAll('.menu-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    card.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+});
+
+// =================================================================
+// magnetic buttons — slight pull toward cursor
+// =================================================================
+document.querySelectorAll('.btn-primary, .nav-cta, .btn-ghost').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width / 2;
+    const y = e.clientY - r.top - r.height / 2;
+    btn.style.transform = `translate(${x * 0.18}px, ${y * 0.18}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate(0, 0)';
+  });
+});
+
+// =================================================================
+// hero parallax — slight depth on cup cards
+// =================================================================
+const heroArt = document.querySelector('.hero-art');
+if (heroArt) {
+  heroArt.addEventListener('mousemove', (e) => {
+    const r = heroArt.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) / r.width;
+    const y = (e.clientY - r.top - r.height / 2) / r.height;
+    const main = heroArt.querySelector('.cup-main');
+    const glass = heroArt.querySelector('.cup-glass-card');
+    if (main) main.style.transform = `rotate(${-3 + x * 2}deg) translate(${x * 12}px, ${y * 8}px)`;
+    if (glass) glass.style.transform = `rotate(${4 - x * 2}deg) translateZ(40px) translate(${-x * 10}px, ${-y * 6}px)`;
+  });
+  heroArt.addEventListener('mouseleave', () => {
+    const main = heroArt.querySelector('.cup-main');
+    const glass = heroArt.querySelector('.cup-glass-card');
+    if (main) main.style.transform = 'rotate(-3deg)';
+    if (glass) glass.style.transform = 'rotate(4deg) translateZ(40px)';
+  });
+}
+
+// =================================================================
+// smooth anchor scroll w/ offset for fixed nav
+// =================================================================
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    const y = target.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  });
+});
+
+// =================================================================
+// keyboard easter egg: type "kopi" anywhere → triple steam burst
+// =================================================================
+let typed = '';
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea')) return;
+  typed = (typed + e.key.toLowerCase()).slice(-4);
+  if (typed === 'kopi') {
+    document.body.style.filter = 'sepia(0.3)';
+    setTimeout(() => document.body.style.filter = '', 1200);
+    typed = '';
+  }
+});
 </script>
 
 </body>
